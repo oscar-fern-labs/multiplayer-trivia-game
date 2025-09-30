@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Trivia Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .status {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+            margin-bottom: 20px;
+        }
+        .endpoint {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .method {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .description {
+            color: #6c757d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Multiplayer Trivia Game</h1>
+        
+        <div class="status">
+            <strong>✅ Backend Server is Running!</strong><br>
+            The multiplayer trivia game backend is ready for connections.
+        </div>
+
+        <h3>Available API Endpoints:</h3>
+        
+        <div class="endpoint">
+            <span class="method">GET</span> /health
+            <div class="description">Check server health status</div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method">POST</span> /api/auth/register
+            <div class="description">Register a new user account</div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method">POST</span> /api/auth/login
+            <div class="description">Login with existing account</div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method">POST</span> /api/lobbies/create
+            <div class="description">Create a new game lobby (requires authentication)</div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method">POST</span> /api/lobbies/join
+            <div class="description">Join existing lobby with 6-digit code</div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method">POST</span> /api/prompts/validate
+            <div class="description">Validate trivia prompt with LLM</div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method">POST</span> /api/prompts/suggestions
+            <div class="description">Get prompt completion suggestions</div>
+        </div>
+
+        <h3>WebSocket Connection:</h3>
+        <div class="endpoint">
+            <span class="method">WS</span> /socket.io/
+            <div class="description">Real-time game communication</div>
+        </div>
+
+        <p style="text-align: center; margin-top: 30px; color: #6c757d;">
+            Frontend application coming soon...
+        </p>
+    </div>
+
+    <script>
+        // Simple health check
+        fetch('/health')
+            .then(response => response.json())
+            .then(data => {
+                console.log('Server health:', data);
+            })
+            .catch(error => {
+                console.error('Health check failed:', error);
+            });
+    </script>
+</body>
+</html>
